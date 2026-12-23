@@ -32,8 +32,8 @@ section{padding:clamp(72px,10vw,128px) 0}
 .intro{color:var(--suave);max-width:56ch;margin-top:18px;font-size:1.05rem}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 30px;font-weight:800;text-decoration:none;text-align:center;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);transition:background .2s,color .2s}
-.btn.r{background:var(--rojo)}.btn.r:hover{background:#fff;color:var(--negro)}
-.btn.g{background:#2b2b2e}.btn.g:hover{background:#fff;color:var(--negro)}
+.btn.r{background:var(--rojo);color:#fff}.btn.r:hover{background:#fff;color:var(--negro)}
+.btn.g{background:#2b2b2e;color:#fff}.btn.g:hover{background:#fff;color:var(--negro)}
 
 header{position:fixed;inset:0 0 auto;z-index:20;background:rgba(12,12,13,.94);border-bottom:1px solid var(--linea)}
 header .caja{display:flex;align-items:center;gap:30px;height:68px}
@@ -56,9 +56,9 @@ h1 em{color:var(--rojo);display:block}
 .tira video{width:100%;height:100%;object-fit:cover}
 
 .marcas{border-block:1px solid var(--linea);padding:26px 0;background:var(--negro)}
-.marcas .caja{display:flex;flex-wrap:wrap;gap:10px 44px;align-items:center;justify-content:space-between}
-.marcas span{color:var(--suave)}
-.marcas b{font-weight:800;font-style:italic;font-size:clamp(1.05rem,2vw,1.4rem)}
+.marcas .caja{display:flex;flex-wrap:wrap;gap:10px 30px;align-items:center;justify-content:space-between}
+.marcas span{color:var(--suave);width:100%}
+.marcas b{font-weight:800;font-style:italic;font-size:clamp(1rem,1.5vw,1.15rem)}
 
 .filtros{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 28px}
 .filtros button{padding:10px 20px;min-height:44px;border:1px solid var(--linea);font-weight:600;font-size:.94rem}
@@ -120,6 +120,65 @@ h1 em{color:var(--rojo);display:block}
 .colab small{display:block;margin-top:30px}
 .colab img{width:100%;max-width:470px;justify-self:end}
 
+.aparte{margin-top:18px;background:#fff;color:var(--negro);padding:32px 30px;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+.aparte h3{font-size:clamp(1.4rem,2.6vw,1.9rem);font-weight:900;font-style:italic;text-transform:uppercase;line-height:1.05}
+.aparte p{max-width:56ch;margin-top:8px;color:#3b3b3f}
+.aparte .btn:hover{background:var(--negro);color:#fff}
+
+.mas{display:flex;margin:30px auto 0}
+.ia{background:var(--negro);border-top:1px solid var(--linea)}
+.ia .cab{display:grid;grid-template-columns:1.15fr .85fr;gap:28px clamp(36px,6vw,84px);align-items:end;margin-bottom:44px}
+.ia .lista{margin:0}
+.ia .acciones{margin-top:34px;align-items:center;gap:16px 28px}
+.ia .acciones p{color:var(--suave);max-width:46ch}
+.prueba{background:#fff;color:var(--negro)}
+.prueba .caja,.cotizar .caja{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(36px,6vw,84px);align-items:start}
+.prueba .intro{color:#3b3b3f}
+.oferta{font-weight:900;font-style:italic;font-size:clamp(3.6rem,8vw,6.4rem);line-height:1;letter-spacing:-.045em;color:var(--rojo);margin-top:26px}
+.lista{list-style:none;margin-top:22px;display:grid;gap:10px;font-weight:500}
+.lista li::before{content:"";display:inline-block;width:15px;height:9px;background:var(--rojo);margin-right:12px;clip-path:polygon(40% 0,100% 0,60% 100%,0 100%)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+form .todo{grid-column:1/-1}
+form label,legend{font-weight:600;font-size:.95rem;display:block}
+form :is(input:not([type=radio],[type=checkbox]),select,textarea){width:100%;margin-top:7px;padding:13px 14px;min-height:50px;font:inherit;font-weight:500;font-size:1rem;color:inherit;border:1px solid #8a8a90;border-radius:0;background:transparent}
+form textarea{min-height:96px;resize:vertical;display:block}
+form select option{color:#111;background:#fff}
+form :is(input,select,textarea):focus-visible{outline:3px solid var(--rojo);outline-offset:0}
+form ::placeholder{color:#6d6d73;opacity:1}
+form .nota{font-size:.88rem;color:#55555a}
+form .btn{width:100%}
+.prueba .btn.r:hover{background:var(--negro);color:#fff}
+.prueba :focus-visible{outline-color:var(--rojo)}
+
+.cotizar{background:var(--negro);border-top:1px solid var(--linea)}
+.cotizar form ::placeholder,.cotizar form .nota{color:#a3a3a9}
+fieldset{border:0}
+.ops{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:9px}
+.ops label{position:relative;padding:14px;min-height:50px;border:1px solid #6d6d73;cursor:pointer;display:grid;align-content:center;line-height:1.25}
+.ops label small{font-weight:500;color:var(--suave)}
+.ops label:hover{border-color:#fff}
+.ops input{position:absolute;opacity:0;inset:0}
+.ops label:has(:checked){background:#fff;color:var(--negro);border-color:#fff}
+.ops label:has(:checked) small{color:#3b3b3f}
+.ops label:has(:focus-visible){outline:3px solid var(--rojo);outline-offset:2px}
+.ops.dos{grid-template-columns:1fr 1fr}
+form .modelo{margin:0}
+form [hidden]{display:none!important}
+.total{border-top:3px solid var(--rojo);padding-top:16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 20px}
+.total b{font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:900;font-style:italic;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+
+.redes{display:grid;grid-template-columns:repeat(2,max-content);gap:10px;margin-top:34px;list-style:none}
+.redes a{height:100%;display:flex;align-items:center;gap:12px;padding:11px 18px 11px 14px;min-height:56px;text-decoration:none;background:var(--negro);color:#fff;line-height:1.2;font-weight:800;transition:background .2s,color .2s}
+.redes a:hover{background:#fff;color:var(--negro)}
+.redes small{display:block;margin:0;font-weight:500;font-size:.84rem}
+.redes svg,.sigue svg{width:26px;height:26px;flex:none}
+.sigue{display:flex;align-items:center;gap:6px;margin-top:30px;color:var(--suave);font-weight:500}
+.sigue a{flex:0 1 44px;height:44px;display:grid;place-items:center;color:#fff}.sigue a:hover{color:var(--rojo)}
+.sigue span{margin-right:8px}
+.flota{position:fixed;right:22px;bottom:22px;z-index:15;display:flex;align-items:center;gap:10px;min-height:58px;padding:0 22px 0 16px;border-radius:30px;background:#25D366;color:#062b14;font-weight:800;text-decoration:none;box-shadow:0 6px 22px rgba(0,0,0,.45)}
+.flota:hover{background:#fff}
+.flota svg{width:32px;height:32px}
+
 .final{text-align:center}
 .final .intro{margin:20px auto 34px}
 .final .acciones{justify-content:center}
@@ -141,19 +200,23 @@ dialog::backdrop{background:rgba(0,0,0,.93)}
 .nav button,.cerrar{width:52px;height:52px;background:#2b2b2e;display:grid;place-items:center}
 .nav button:hover,.cerrar:hover{background:var(--rojo)}
 .cerrar{position:absolute;top:20px;right:20px;z-index:2}
-.movil{display:none}
 
 @media(max-width:960px){
  nav{display:none}
- .hero .caja{grid-template-columns:1fr;gap:30px;padding-block:44px 0}
+ .hero .caja{grid-template-columns:minmax(0,1fr);gap:30px;padding-block:44px 0}
  .tiras{height:auto;aspect-ratio:1/.72;margin:0 -7vw}
  .reja{grid-template-columns:repeat(3,1fr)}
  .pasos{grid-template-columns:1fr 1fr;gap:40px 0}
  .planes{grid-template-columns:1fr}.det{min-height:0}
+ .prueba .caja,.cotizar .caja,.ia .cab{grid-template-columns:1fr}
 }
 @media(max-width:640px){
- body{padding-bottom:72px}
- header .btn{display:none}
+ header .btn{padding:9px 20px}
+ .marca{font-size:.95rem}
+ form{grid-template-columns:1fr}.ops{grid-template-columns:1fr}
+ .flota{right:16px;bottom:16px;width:60px;height:60px;padding:0;justify-content:center}.flota span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .aparte .btn{width:100%}
+ .redes{grid-template-columns:1fr 1fr}.redes a{padding:10px 12px}
  .hero{min-height:0}
  .acciones .btn{width:100%}
  .reja{grid-template-columns:1fr 1fr;gap:10px}
@@ -169,18 +232,24 @@ dialog::backdrop{background:rgba(0,0,0,.93)}
  .visor .info{grid-area:2/1;padding:0 4px;max-width:none}.visor .info b{font-size:1.1rem}.visor .info p{margin:2px 0 0}.visor .info .btn{display:none}
  .nav{grid-area:2/2;align-self:center;padding:0}
  .cerrar{top:12px;right:12px}
- .movil{display:flex;position:fixed;inset:auto 0 0;z-index:15;clip-path:none;min-height:60px}
  footer div div{width:100%}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zM16.56 14.45c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18s-.22-.16-.47-.28z"/></symbol>
+<symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.2" cy="6.8" r="1.3" fill="currentColor"/></symbol>
+<symbol id="i-tt" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-1.86-2.49V9.76a5.68 5.68 0 1 0 4.95 5.64V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></symbol>
+<symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.24.19 2.24.19v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.45 2.89h-2.33v6.99A10 10 0 0 0 22 12z"/></symbol>
+<symbol id="i-yt" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M5 5h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zm5 4v6l5.2-3z"/></symbol>
+</svg>
 
 <header><div class="caja">
   <a class="marca" href="#inicio"><img src="img/logo-do.png" alt="" width="69" height="27">Diego Orthiz</a>
-  <nav aria-label="Principal"><a href="#trabajos">Trabajos</a><a href="#como">Cómo trabajo</a><a href="#planes">Planes</a><a href="#colaboracion">Colaboración</a></nav>
-  <a class="btn r" data-wa="Hola Diego, vi tu página y quiero videos para mi negocio.">Escríbeme</a>
+  <nav aria-label="Principal"><a href="#trabajos">Trabajos</a><a href="#ia">Videos con IA</a><a href="#planes">Planes</a><a href="#prueba">Video de prueba</a><a href="#colaboracion">Mis redes</a></nav>
+  <a class="btn r" href="#cotizar">Cotizar</a>
 </div></header>
 
 <main>
@@ -189,9 +258,10 @@ dialog::backdrop{background:rgba(0,0,0,.93)}
     <h1>Tú atiendes. <em>Yo grabo.</em></h1>
     <p>Voy a tu negocio en Yopal, grabo los videos, los edito, los programo y manejo tu cuenta. Y si quieres modelo, también la llevo.</p>
     <div class="acciones">
-      <a class="btn r" data-wa="Hola Diego, vi tu página y quiero videos para mi negocio.">Cotizar por WhatsApp</a>
-      <a class="btn g" href="#trabajos">Ver los videos</a>
+      <a class="btn r" href="#cotizar">Cotizar mi plan</a>
+      <a class="btn g" href="#prueba">Video de prueba por $50.000</a>
     </div>
+    <div class="sigue"><span>@soydiegoorthiz</span><a href="https://www.instagram.com/soydiegoorthiz" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a><a href="https://www.tiktok.com/@soydiegoorthiz" target="_blank" rel="noopener" aria-label="TikTok"><svg><use href="#i-tt"/></svg></a><a href="https://www.facebook.com/soydiegoorthiz" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a><a href="https://www.youtube.com/@soydiegoorthiz" target="_blank" rel="noopener" aria-label="YouTube"><svg><use href="#i-yt"/></svg></a></div>
   </div>
   <div class="tiras" aria-hidden="true">
     <div class="tira"><video muted loop playsinline autoplay poster="img/danalba-pista.webp" src="videos/danalba-pista-loop.mp4"></video></div>
@@ -200,13 +270,42 @@ dialog::backdrop{background:rgba(0,0,0,.93)}
   </div>
 </div></section>
 
-<div class="marcas"><div class="caja"><span>He grabado para</span><b>Kynext Fitness Gym</b><b>Danalba</b><b>ServiPiscinas</b><b>Magdalena Café</b></div></div>
+<div class="marcas"><div class="caja"><span>He grabado para</span><b>EJEAS</b><b>Kynext Fitness Gym</b><b>Danalba</b><b>ServiPiscinas</b><b>Dubrows Studio</b><b>Sandra Bernal Estética</b><b>Magdalena Café</b></div></div>
 
 <section id="trabajos"><div class="caja">
   <h2>Mira cómo queda</h2>
-  <p class="intro">Reels reales, grabados en los negocios y con gente que le habla a la cámara. Toca cualquiera para verlo con sonido.</p>
+  <p class="intro">Colaboraciones con marcas y reels para negocios de Yopal. Toca cualquiera para verlo con sonido.</p>
   <div class="filtros" role="group" aria-label="Filtrar por marca"></div>
-  <div class="reja"></div>
+  <div class="reja" id="galeria"></div>
+  <button class="btn g mas">Ver más videos</button>
+</div></section>
+
+<section class="ia" id="ia"><div class="caja">
+  <div class="cab">
+    <div><h2>Si no se puede grabar, lo creo con IA</h2><p class="intro">Tu local como quedará después de la obra, una mascota que habla por tu marca o una escena imposible. Lo mezclo con tomas reales o lo creo desde cero.</p></div>
+    <ul class="lista"><li>Personajes y mascotas para tu marca</li><li>Escenas y efectos imposibles</li><li>Locales y proyectos antes de existir</li><li>Animación 3D para explicar tu producto</li></ul>
+  </div>
+  <div class="reja" id="galeriaIA"></div>
+  <div class="acciones"><a class="btn r" href="#cotizar" id="irIA">Cotizar un video con IA</a><p>Puede ser un video completo o solo una escena dentro de tu reel.</p></div>
+</div></section>
+
+<section class="prueba" id="prueba"><div class="caja">
+  <div>
+    <h2>Prueba con un video</h2>
+    <p class="oferta">$50.000</p>
+    <p class="intro">Si te interesa trabajar conmigo pero quieres ver primero cómo queda tu negocio, empieza por aquí.</p>
+    <ul class="lista"><li>1 reel grabado en tu negocio</li><li>Edición con subtítulos, música y tu logo</li><li>Si te gusta, seguimos con un plan</li></ul>
+    <p class="intro">La modelo no está incluida en la prueba.</p>
+  </div>
+  <form id="fPrueba">
+    <label>Tu nombre<input name="nombre" autocomplete="name" required></label>
+    <label>Nombre del negocio<input name="negocio" autocomplete="organization" required></label>
+    <label>Tipo de negocio<select name="tipo" required><option value="">Elige uno</option><option>Restaurante o comidas</option><option>Tienda o almacén</option><option>Gimnasio o deporte</option><option>Belleza o barbería</option><option>Bar o discoteca</option><option>Salud</option><option>Servicios</option><option>Otro</option></select></label>
+    <label>Barrio o dirección en Yopal<input name="lugar" required></label>
+    <label class="todo">¿Qué quieres mostrar en el video?<textarea name="idea" required placeholder="Un producto, una promoción, el local..."></textarea></label>
+    <div class="todo"><button class="btn r">Pedir mi video de prueba</button></div>
+    <p class="nota todo">Se abre WhatsApp con tus respuestas escritas. Solo tienes que enviarlas.</p>
+  </form>
 </div></section>
 
 <section class="como" id="como"><div class="caja">
@@ -224,11 +323,32 @@ dialog::backdrop{background:rgba(0,0,0,.93)}
   <label class="modelo"><input type="checkbox" id="conModelo" role="switch"><span>Quiero modelo en mis visitas<small>$50.000 más por cada visita</small></span></label>
   <div class="planes"></div>
   <div class="incluye"><b>Todos los planes incluyen</b><span>Grabación en tu negocio</span><span>Edición</span><span>Textos</span><span>Programación</span><span>Manejo de la cuenta</span><span>Colaboración con @soydiegoorthiz</span></div>
+  <div class="aparte"><div><h3>¿Ninguno te cuadra? Lo armamos</h3><p>Más visitas, otra cantidad de reels, varias sedes o un evento. Cuéntame qué necesitas y te respondo yo mismo.</p></div><a class="btn r" data-wa="Hola Diego, quiero un plan personalizado para mi negocio. Necesito: ">Hablar con Diego</a></div>
   <div class="sueltos">
     <h3 class="t">¿Solo necesitas un video?</h3>
     <div class="fila"><div><h4>Video con modelo</h4><p>Un reel listo para que lo publiques en tus redes.</p></div><div class="precio">$150.000</div><a class="btn g" data-wa="Hola Diego, quiero 1 video con modelo de $150.000 para mi negocio.">Pedir este</a></div>
     <div class="fila"><div><h4>Video con modelo y colaboración</h4><p>El mismo reel, publicado también en mi perfil.</p></div><div class="precio">$250.000</div><a class="btn r" data-wa="Hola Diego, quiero 1 video con modelo y colaboración en tu perfil de $250.000.">Pedir este</a></div>
   </div>
+</div></section>
+
+<section class="cotizar" id="cotizar"><div class="caja">
+  <div><h2>Cotiza aquí</h2><p class="intro">Elige lo que necesitas y mira el precio de una vez. Al final me llega tu cotización por WhatsApp y cuadramos la fecha.</p></div>
+  <form id="fCotiza">
+    <fieldset class="todo"><legend>¿Qué necesitas?</legend><div class="ops dos">
+      <label><input type="radio" name="que" value="plan" checked>Plan mensual<small>Varios reels al mes</small></label>
+      <label><input type="radio" name="que" value="video">1 solo video<small>Con modelo</small></label>
+      <label><input type="radio" name="que" value="ia">Video con IA<small>Mascota, escena o animación</small></label>
+      <label><input type="radio" name="que" value="medida">A mi medida<small>Lo armamos juntos</small></label>
+    </div></fieldset>
+    <fieldset class="todo" data-ver="plan"><legend>¿Cuántos reels al mes?</legend><div class="ops" id="opPlanes"></div></fieldset>
+    <label class="modelo todo" data-ver="plan"><input type="checkbox" name="modelo" role="switch"><span>Con modelo<small>$50.000 más por cada visita</small></span></label>
+    <label class="modelo todo" data-ver="video"><input type="checkbox" name="colab" role="switch"><span>Con colaboración en mi perfil<small>$100.000 más</small></span></label>
+    <label class="todo" data-ver="medida ia">Cuéntame qué necesitas<textarea name="detalle" placeholder="Tu idea, cuántos videos, para qué fecha..."></textarea></label>
+    <label>Tu nombre<input name="nombre" autocomplete="name" required></label>
+    <label>Nombre del negocio<input name="negocio" autocomplete="organization" required></label>
+    <div class="total todo" aria-live="polite"><span id="resumen"></span><b id="valor"></b></div>
+    <div class="todo"><button class="btn r">Enviar por WhatsApp</button></div>
+  </form>
 </div></section>
 
 <section class="colab" id="colaboracion"><div class="caja">
@@ -240,6 +360,7 @@ dialog::backdrop{background:rgba(0,0,0,.93)}
       <div><b>2,8 millones</b><span>de vistas en mi reel más visto, en Facebook</span></div>
       <div><b>633.000</b><span>vistas en mi reel más visto de Instagram</span></div>
     </div>
+    <ul class="redes"><li><a href="https://www.instagram.com/soydiegoorthiz" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg><span>Instagram<small>5,5 K seguidores</small></span></a></li><li><a href="https://www.tiktok.com/@soydiegoorthiz" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tt"/></svg><span>TikTok<small>28,7 K seguidores</small></span></a></li><li><a href="https://www.facebook.com/soydiegoorthiz" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-fb"/></svg><span>Facebook<small>10,5 K seguidores</small></span></a></li><li><a href="https://www.youtube.com/@soydiegoorthiz" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-yt"/></svg><span>YouTube<small>@soydiegoorthiz</small></span></a></li></ul>
     <small>Datos de mis redes a diciembre de 2026.</small>
   </div>
   <img src="img/diego.webp" alt="Diego Orthiz con su casco rojo y negro" loading="lazy">
@@ -253,10 +374,11 @@ dialog::backdrop{background:rgba(0,0,0,.93)}
 </main>
 
 <footer><div class="caja"><img src="img/logo-do.png" alt=""><div>Diego Orthiz, Yopal, Casanare</div>
-  <a href="https://www.instagram.com/soydiegoorthiz" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@soydiegoorthiz" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/soydiegoorthiz" target="_blank" rel="noopener">Facebook</a><a href="mailto:soydiegoorthiz@gmail.com">soydiegoorthiz@gmail.com</a>
+  <a href="https://www.instagram.com/soydiegoorthiz" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@soydiegoorthiz" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/soydiegoorthiz" target="_blank" rel="noopener">Facebook</a><a href="https://www.youtube.com/@soydiegoorthiz" target="_blank" rel="noopener">YouTube</a><a href="mailto:soydiegoorthiz@gmail.com">soydiegoorthiz@gmail.com</a>
 </div></footer>
 
-<a class="btn r movil" data-wa="Hola Diego, vi tu página y quiero videos para mi negocio.">Cotizar por WhatsApp</a>
+
+<a class="flota" data-wa="Hola Diego, vi tu página y quiero videos para mi negocio."><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
 
 <dialog aria-label="Reproductor de video"><button class="cerrar" aria-label="Cerrar"><svg width="20" height="20" stroke="currentColor" stroke-width="3"><path d="M3 3l14 14M17 3L3 17"/></svg></button>
   <div class="visor">
@@ -270,6 +392,7 @@ dialog::backdrop{background:rgba(0,0,0,.93)}
 /* ====== DATOS QUE PUEDES CAMBIAR ====== */
 const WHATSAPP = "573226852468";
 const EXTRA_MODELO = 50000; // por visita
+const PRECIO_PRUEBA = 50000, VIDEO_MODELO = 150000, VIDEO_COLAB = 250000;
 const PLANES = [
   {nombre:"Básico",      visitas:1, reels:4,  precio:450000},
   {nombre:"Crecimiento", visitas:2, reels:9,  precio:900000, destacado:true},
@@ -278,17 +401,26 @@ const PLANES = [
 // Cada video usa: videos/ID.mp4, videos/ID-loop.mp4 e img/ID.webp
 const VIDEOS = [
   ["kynext-gymbro","Kynext Fitness Gym","Entrena con tu gymbro"],
+  ["ejeas-q8","EJEAS","Unboxing del intercomunicador Q8"],
+  ["dubrows-cejas","Dubrows Studio","Laminado de cejas"],
   ["danalba-pista","Danalba","Yopal, prepárate"],
   ["servi-verdadero","ServiPiscinas","¿Verdadero o falso?"],
+  ["sandra-dermapen","Sandra Bernal Estética","Así funciona el Dermapen"],
   ["kynext-reto","Kynext Fitness Gym","Reto 60 segundos"],
   ["servi-sol","ServiPiscinas","Pon el sol del Llano a pagar los aires"],
   ["kynext-adentro","Kynext Fitness Gym","Lo que pasa adentro"],
   ["danalba-dia2","Danalba","Válida de tractomulas, día 2"],
   ["magdalena-fresas","Magdalena Café","Visita al cultivo de fresas"],
-  ["kynext-imagina","Kynext Fitness Gym","Imagina lo que viene"],
   ["servi-tipos","ServiPiscinas","Tipos de clientes"],
+  ["kynext-obra","Kynext Fitness Gym","Avance de obra"],
   ["danalba-dia1","Danalba","Válida de tractomulas, día 1"],
   ["servi-preguntas","ServiPiscinas","Las 3 preguntas de todos los días"],
+];
+const VIDEOS_IA = [
+  ["kynext-imagina","Kynext Fitness Gym","El gimnasio antes de existir"],
+  ["ia-mascota","ServiPiscinas","Una mascota que habla por la marca"],
+  ["ia-bomba","ServiPiscinas","Una bomba de agua por dentro, en 3D"],
+  ["ia-lluvia","Diego Orthiz","Una historia de moto creada desde cero"],
 ];
 /* ====================================== */
 const $=(s,p=document)=>p.querySelector(s), $$=(s,p=document)=>[...p.querySelectorAll(s)];
@@ -309,9 +441,33 @@ function pintarPlanes(){
 interruptor.addEventListener("change",pintarPlanes);pintarPlanes();
 $$("[data-wa]").forEach(ponerWa);
 
+// Formularios: arman el mensaje y abren WhatsApp (no guardan datos)
+const enviar=t=>{if(!window.open(wa(t),"_blank"))location.href=wa(t)};
+$("#fPrueba").addEventListener("submit",e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
+  enviar(`Hola Diego, quiero el video de prueba de ${pesos(PRECIO_PRUEBA)}.\n\nNombre: ${d.nombre}\nNegocio: ${d.negocio}\nTipo: ${d.tipo}\nUbicación: ${d.lugar}\nQuiero mostrar: ${d.idea}`)});
+const fc=$("#fCotiza");
+$("#opPlanes").innerHTML=PLANES.map((p,i)=>`<label><input type="radio" name="plan" value="${i}"${p.destacado?" checked":""}>${p.reels} reels<small>${p.visitas} ${p.visitas>1?"visitas":"visita"}</small></label>`).join("");
+function cotizar(){
+  const d=Object.fromEntries(new FormData(fc)), p=PLANES[d.plan];
+  $$("[data-ver]",fc).forEach(x=>x.hidden=!x.dataset.ver.split(" ").includes(d.que));
+  fc.detalle.required=d.que==="medida"||d.que==="ia";
+  let texto,valor;
+  if(d.que==="plan"){texto=`Plan ${p.nombre}: ${p.reels} reels y ${p.visitas} ${p.visitas>1?"visitas":"visita"} al mes${d.modelo?", con modelo":""}`;valor=p.precio+(d.modelo?EXTRA_MODELO*p.visitas:0)}
+  else if(d.que==="video"){texto=`1 video con modelo${d.colab?" y colaboración":""}`;valor=d.colab?VIDEO_COLAB:VIDEO_MODELO}
+  else texto=d.que==="ia"?"Video creado con IA":"Plan personalizado";
+  $("#resumen").textContent=texto;$("#valor").textContent=valor?pesos(valor)+(d.que==="plan"?" al mes":""):"Te lo cotizo yo";
+  return {d,texto,valor};
+}
+fc.addEventListener("change",cotizar);cotizar();
+$("#irIA").addEventListener("click",()=>{$("[value=ia]",fc).checked=true;cotizar()});
+fc.addEventListener("submit",e=>{e.preventDefault();const {d,texto,valor}=cotizar();
+  enviar(`Hola Diego, soy ${d.nombre} de ${d.negocio}. Quiero cotizar:\n\n${texto}${valor?`\nValor: ${pesos(valor)}${d.que==="plan"?" al mes":""}`:`\nNecesito: ${d.detalle}`}`)});
+
 // Galería
-const reja=$(".reja"), quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
-reja.innerHTML=VIDEOS.map(([id,marca,titulo],i)=>`<button class="reel" data-i="${i}" data-marca="${marca}" aria-label="Ver video: ${titulo}, ${marca}"><img src="img/${id}.webp" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" src="videos/${id}-loop.mp4"></video><span class="play"><svg width="16" height="18" fill="#fff"><path d="M2 1l13 8-13 8z"/></svg></span><span class="pie"><b>${titulo}</b><span>${marca}</span></span></button>`).join("");
+const reja=$("#galeria"), quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const TODOS=[...VIDEOS,...VIDEOS_IA], tarjeta=([id,marca,titulo],i)=>`<button class="reel" data-i="${i}" data-marca="${marca}" aria-label="Ver video: ${titulo}, ${marca}"><img src="img/${id}.webp" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" src="videos/${id}-loop.mp4"></video><span class="play"><svg width="16" height="18" fill="#fff"><path d="M2 1l13 8-13 8z"/></svg></span><span class="pie"><b>${titulo}</b><span>${marca}</span></span></button>`;
+reja.innerHTML=VIDEOS.map(tarjeta).join("");
+$("#galeriaIA").innerHTML=VIDEOS_IA.map((v,i)=>tarjeta(v,i+VIDEOS.length)).join("");
 const reels=$$(".reel");
 const vivo=(r,si)=>{const v=$("video",r);if(si&&!quieto)v.play().then(()=>r.classList.add("viva")).catch(()=>{});else{v.pause();r.classList.remove("viva")}};
 if(matchMedia("(hover:hover)").matches)reels.forEach(r=>{r.onmouseenter=()=>vivo(r,1);r.onmouseleave=()=>vivo(r,0)});
@@ -320,13 +476,16 @@ if(quieto)$$(".tira video").forEach(v=>{v.autoplay=false;v.pause()});
 
 const marcas=["Todos",...new Set(VIDEOS.map(v=>v[1]))], filtros=$(".filtros");
 filtros.innerHTML=marcas.map((m,i)=>`<button aria-pressed="${!i}">${m}</button>`).join("");
-filtros.onclick=e=>{const b=e.target.closest("button");if(!b)return;$$("button",filtros).forEach(x=>x.setAttribute("aria-pressed",x===b));reels.forEach(r=>r.hidden=b.textContent!=="Todos"&&r.dataset.marca!==b.textContent)};
+const PRIMEROS=8, mas=$(".mas");let filtro="Todos", abierto=false;
+const filtrar=()=>{$$(".reel",reja).forEach((r,i)=>r.hidden=filtro==="Todos"?!abierto&&i>=PRIMEROS:r.dataset.marca!==filtro);mas.style.display=abierto||filtro!=="Todos"?"none":""};
+filtros.onclick=e=>{const b=e.target.closest("button");if(!b)return;$$("button",filtros).forEach(x=>x.setAttribute("aria-pressed",x===b));filtro=b.textContent;filtrar()};
+mas.onclick=()=>{abierto=true;filtrar();$$(".reel",reja)[PRIMEROS].focus()};filtrar();
 
 // Reproductor
 const dlg=$("dialog"), vid=$("video",dlg);let act=0;
-function abrir(i){act=i;const [id,marca,titulo]=VIDEOS[i];vid.poster=`img/${id}.webp`;vid.src=`videos/${id}.mp4`;$(".info b",dlg).textContent=titulo;$(".info p",dlg).textContent=marca;const a=$(".info a",dlg);a.dataset.wa=`Hola Diego, vi el video "${titulo}" de ${marca} y quiero uno así para mi negocio.`;ponerWa(a);if(!dlg.open)dlg.showModal();vid.play().catch(()=>{})}
-const mover=d=>{const l=reels.filter(r=>!r.hidden).map(r=>+r.dataset.i);abrir(l[(l.indexOf(act)+d+l.length)%l.length])};
-reja.onclick=e=>{const r=e.target.closest(".reel");if(r)abrir(+r.dataset.i)};
+function abrir(i){act=i;const [id,marca,titulo]=TODOS[i];vid.poster=`img/${id}.webp`;vid.src=`videos/${id}.mp4`;$(".info b",dlg).textContent=titulo;$(".info p",dlg).textContent=marca;const a=$(".info a",dlg);a.dataset.wa=`Hola Diego, vi el video "${titulo}" de ${marca} y quiero uno así para mi negocio.`;ponerWa(a);if(!dlg.open)dlg.showModal();vid.play().catch(()=>{})}
+const mover=d=>{const l=reels.filter(r=>!r.hidden&&r.parentNode===reels[act].parentNode).map(r=>+r.dataset.i);abrir(l[(l.indexOf(act)+d+l.length)%l.length])};
+reels.forEach(r=>r.addEventListener("click",()=>abrir(+r.dataset.i)));
 const [ant,sig]=$$(".nav button",dlg);ant.onclick=()=>mover(-1);sig.onclick=()=>mover(1);
 $(".cerrar",dlg).onclick=()=>dlg.close();
 dlg.onclick=e=>{if(e.target.classList.contains("visor"))dlg.close()};
