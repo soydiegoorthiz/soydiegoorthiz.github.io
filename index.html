@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diego Orthiz | Videos y manejo de redes para negocios en Yopal</title>
+<meta name="description" content="Voy a tu negocio en Yopal, grabo, edito, programo y manejo tu cuenta. Planes desde $450.000 al mes y videos con modelo desde $150.000.">
+<meta property="og:title" content="Diego Orthiz | Videos para negocios en Yopal">
+<meta property="og:description" content="Grabo, edito, programo y manejo tu cuenta. Mira los videos y elige tu plan.">
+<meta property="og:url" content="https://soydiegoorthiz.github.io/">
+<meta property="og:image" content="https://soydiegoorthiz.github.io/img/compartir.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#111111">
+<link rel="icon" type="image/png" href="img/logo-do.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,800;1,800;1,900&display=swap" rel="stylesheet">
+<style>
+:root{--rojo:#E3141B;--negro:#111;--fondo:#0c0c0d;--gris:#1b1b1d;--linea:#343437;--texto:#fff;--suave:#bdbdc2;--ancho:1240px;--corte:9%}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:Montserrat,"Segoe UI",Arial,sans-serif;background:var(--fondo);color:var(--texto);line-height:1.55;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.caja{width:min(100% - 40px,var(--ancho));margin-inline:auto}
+h1,h2{font-weight:900;font-style:italic;text-transform:uppercase;line-height:.98;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(2rem,5vw,3.7rem)}
+section{padding:clamp(72px,10vw,128px) 0}
+.intro{color:var(--suave);max-width:56ch;margin-top:18px;font-size:1.05rem}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 30px;font-weight:800;text-decoration:none;text-align:center;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);transition:background .2s,color .2s}
+.btn.r{background:var(--rojo)}.btn.r:hover{background:#fff;color:var(--negro)}
+.btn.g{background:#2b2b2e}.btn.g:hover{background:#fff;color:var(--negro)}
+
+header{position:fixed;inset:0 0 auto;z-index:20;background:rgba(12,12,13,.94);border-bottom:1px solid var(--linea)}
+header .caja{display:flex;align-items:center;gap:30px;height:68px}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;margin-right:auto}
+.marca img{height:27px;width:auto}
+nav{display:flex;gap:26px}
+nav a{text-decoration:none;font-weight:600;font-size:.94rem;color:var(--suave)}
+nav a:hover{color:#fff}
+header .btn{min-height:44px;padding:9px 24px;font-size:.92rem}
+
+.hero{padding:68px 0 0;min-height:min(100svh,900px);display:grid;align-items:center;position:relative;overflow:hidden}
+.hero .caja{display:grid;grid-template-columns:1.15fr 1fr;gap:36px;align-items:center;padding-block:48px}
+h1{font-size:clamp(2.55rem,5.2vw,4.7rem)}
+h1 em{color:var(--rojo);display:block}
+.hero p{font-size:clamp(1.05rem,1.5vw,1.22rem);color:#dcdce0;max-width:46ch;margin:26px 0 32px}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+.tiras{display:flex;height:min(72vh,620px);margin-right:-9vw}
+.tira{flex:1;position:relative;margin-left:-5%;clip-path:polygon(24% 0,100% 0,76% 100%,0 100%);background:var(--gris)}
+.tira:nth-child(2){transform:translateY(-22px)}
+.tira video{width:100%;height:100%;object-fit:cover}
+
+.marcas{border-block:1px solid var(--linea);padding:26px 0;background:var(--negro)}
+.marcas .caja{display:flex;flex-wrap:wrap;gap:10px 44px;align-items:center;justify-content:space-between}
+.marcas span{color:var(--suave)}
+.marcas b{font-weight:800;font-style:italic;font-size:clamp(1.05rem,2vw,1.4rem)}
+
+.filtros{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 28px}
+.filtros button{padding:10px 20px;min-height:44px;border:1px solid var(--linea);font-weight:600;font-size:.94rem}
+.filtros button:hover{border-color:#fff}
+.filtros button[aria-pressed=true]{background:#fff;color:var(--negro);border-color:#fff}
+.reja{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.reel{position:relative;aspect-ratio:9/16;overflow:hidden;background:var(--gris);text-align:left;display:block;width:100%;clip-path:polygon(0 0,100% 0,100% calc(100% - 34px),calc(100% - 34px) 100%,0 100%)}
+.reel[hidden]{display:none}
+.reel img,.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel video{opacity:0;transition:opacity .25s}.reel.viva video{opacity:1}
+.reel .pie{position:absolute;inset:auto 0 0;padding:80px 18px 18px;background:linear-gradient(transparent,rgba(0,0,0,.93) 62%)}
+.reel .pie b{display:block;font-weight:800;line-height:1.2;font-size:1.05rem}
+.reel .pie span{font-size:.88rem;color:#dcdce0}
+.play{position:absolute;top:14px;right:14px;width:44px;height:44px;background:var(--rojo);display:grid;place-items:center;clip-path:polygon(24% 0,100% 0,76% 100%,0 100%);transition:transform .2s}
+.reel:hover .play{transform:scale(1.18)}
+
+.como{background:var(--negro);border-block:1px solid var(--linea)}
+.pasos{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin-top:48px;counter-reset:p}
+.pasos li{counter-increment:p;padding:0 28px 0 24px;border-left:3px solid var(--linea)}
+.pasos li:first-child{border-color:var(--rojo)}
+.pasos li::before{content:counter(p);font-weight:900;font-style:italic;font-size:2.6rem;line-height:1;color:var(--rojo)}
+.pasos h3{font-size:1.18rem;font-weight:800;margin:14px 0 8px}
+.pasos p{color:var(--suave);font-size:.97rem}
+
+.modelo{display:flex;align-items:center;gap:16px;margin:36px 0 28px;font-weight:600;cursor:pointer;width:fit-content}
+.modelo input{appearance:none;width:60px;height:32px;background:#3a3a3e;position:relative;transition:background .2s;flex:none;cursor:pointer;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.modelo input::after{content:"";position:absolute;top:4px;left:6px;width:24px;height:24px;background:#fff;transition:transform .2s;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%)}
+.modelo input:checked{background:var(--rojo)}.modelo input:checked::after{transform:translateX(24px)}
+.modelo small{display:block;color:var(--suave);font-weight:400;font-size:.92rem}
+.planes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.plan{background:var(--gris);padding:34px 30px 30px;display:flex;flex-direction:column}
+.plan.top{background:var(--rojo)}
+.plan h3{font-weight:800;font-size:1.2rem}
+.reels{font-weight:900;font-style:italic;font-size:clamp(3.4rem,6vw,5rem);line-height:1;margin-top:18px;letter-spacing:-.04em}
+.reels small{font-size:1.25rem;letter-spacing:0;margin-left:8px}
+.plan .vis{font-weight:600;margin-top:4px}
+.precio{font-size:1.85rem;font-weight:800;margin-top:24px;font-variant-numeric:tabular-nums}
+.precio small{font-size:.95rem;font-weight:500}
+.det{min-height:3.1em;font-size:.93rem;color:var(--suave);margin:4px 0 22px}
+.top .det{color:#fff}
+.plan .btn{margin-top:auto}.plan:not(.top) .btn{background:#fff;color:var(--negro)}.plan:not(.top) .btn:hover{background:var(--rojo);color:#fff}
+.top .btn{background:var(--negro)}.top .btn:hover{background:#fff;color:var(--negro)}
+.incluye{margin-top:26px;padding:26px 30px;border:1px solid var(--linea);display:flex;flex-wrap:wrap;gap:10px 34px}
+.incluye b{width:100%;font-weight:800}
+.incluye span{color:#dcdce0}.incluye span::before{content:"";display:inline-block;width:15px;height:9px;background:var(--rojo);margin-right:10px;clip-path:polygon(40% 0,100% 0,60% 100%,0 100%)}
+.sueltos{margin-top:84px}
+.sueltos h3.t{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:900;font-style:italic;text-transform:uppercase;line-height:1.05}
+.fila{display:grid;grid-template-columns:1fr auto auto;gap:14px 36px;align-items:center;padding:28px 0;border-bottom:1px solid var(--linea)}
+.fila h4{font-size:1.2rem;font-weight:800}.fila p{color:var(--suave)}
+.fila .precio{margin:0}
+
+.colab{background:var(--rojo);padding-bottom:0;overflow:hidden}
+.colab .caja{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:end}
+.colab .txt{padding-bottom:clamp(56px,8vw,104px)}
+.colab .intro{color:#fff}
+.cifras{display:flex;flex-wrap:wrap;gap:24px 34px;margin-top:38px}
+.cifras b{display:block;font-weight:900;font-style:italic;font-size:clamp(1.9rem,3vw,2.45rem);line-height:1.1;letter-spacing:-.03em}
+.cifras span{font-weight:500;display:block;max-width:19ch;line-height:1.35}
+.colab small{display:block;margin-top:30px}
+.colab img{width:100%;max-width:470px;justify-self:end}
+
+.final{text-align:center}
+.final .intro{margin:20px auto 34px}
+.final .acciones{justify-content:center}
+footer{border-top:1px solid var(--linea);padding:34px 0 40px;color:var(--suave);font-size:.93rem}
+footer .caja{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
+footer img{height:25px;width:auto}
+footer div div{margin-right:auto}
+footer a{display:inline-block;padding:6px 0}
+footer a:hover{color:#fff}
+
+dialog{margin:auto;border:0;background:transparent;color:#fff;max-width:none;max-height:none;width:100vw;height:100dvh}
+dialog::backdrop{background:rgba(0,0,0,.93)}
+.visor{height:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:26px;padding:22px}
+.visor video{height:min(88dvh,900px);aspect-ratio:9/16;background:#000}
+.visor .info{align-self:end;padding-bottom:5dvh;max-width:320px}
+.visor .info b{font-size:1.5rem;font-weight:800;line-height:1.15;display:block}
+.visor .info p{color:var(--suave);margin:8px 0 20px}
+.nav{display:flex;gap:10px;justify-content:flex-end;align-self:end;padding-bottom:5dvh}
+.nav button,.cerrar{width:52px;height:52px;background:#2b2b2e;display:grid;place-items:center}
+.nav button:hover,.cerrar:hover{background:var(--rojo)}
+.cerrar{position:absolute;top:20px;right:20px;z-index:2}
+.movil{display:none}
+
+@media(max-width:960px){
+ nav{display:none}
+ .hero .caja{grid-template-columns:1fr;gap:30px;padding-block:44px 0}
+ .tiras{height:auto;aspect-ratio:1/.72;margin:0 -7vw}
+ .reja{grid-template-columns:repeat(3,1fr)}
+ .pasos{grid-template-columns:1fr 1fr;gap:40px 0}
+ .planes{grid-template-columns:1fr}.det{min-height:0}
+}
+@media(max-width:640px){
+ body{padding-bottom:72px}
+ header .btn{display:none}
+ .hero{min-height:0}
+ .acciones .btn{width:100%}
+ .reja{grid-template-columns:1fr 1fr;gap:10px}
+ .reel .pie{padding:60px 12px 14px}.reel .pie b{font-size:.92rem}.reel .pie span{font-size:.8rem}
+ .play{top:8px;right:8px}
+ .filtros{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding-inline:20px;scrollbar-width:none}
+ .filtros button{white-space:nowrap;flex:none}
+ .pasos{grid-template-columns:1fr;gap:30px}
+ .fila{grid-template-columns:1fr}
+ .colab .caja{grid-template-columns:1fr;gap:0}.colab .txt{padding-bottom:30px}.colab img{max-width:310px;justify-self:center}
+ .visor{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) auto;gap:12px;padding:12px}
+ .visor video{grid-area:1/1/2/3;justify-self:center;align-self:center;height:auto;width:min(100%,calc((100dvh - 110px)*9/16))}
+ .visor .info{grid-area:2/1;padding:0 4px;max-width:none}.visor .info b{font-size:1.1rem}.visor .info p{margin:2px 0 0}.visor .info .btn{display:none}
+ .nav{grid-area:2/2;align-self:center;padding:0}
+ .cerrar{top:12px;right:12px}
+ .movil{display:flex;position:fixed;inset:auto 0 0;z-index:15;clip-path:none;min-height:60px}
+ footer div div{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header><div class="caja">
+  <a class="marca" href="#inicio"><img src="img/logo-do.png" alt="" width="69" height="27">Diego Orthiz</a>
+  <nav aria-label="Principal"><a href="#trabajos">Trabajos</a><a href="#como">Cómo trabajo</a><a href="#planes">Planes</a><a href="#colaboracion">Colaboración</a></nav>
+  <a class="btn r" data-wa="Hola Diego, vi tu página y quiero videos para mi negocio.">Escríbeme</a>
+</div></header>
+
+<main>
+<section class="hero" id="inicio"><div class="caja">
+  <div>
+    <h1>Tú atiendes. <em>Yo grabo.</em></h1>
+    <p>Voy a tu negocio en Yopal, grabo los videos, los edito, los programo y manejo tu cuenta. Y si quieres modelo, también la llevo.</p>
+    <div class="acciones">
+      <a class="btn r" data-wa="Hola Diego, vi tu página y quiero videos para mi negocio.">Cotizar por WhatsApp</a>
+      <a class="btn g" href="#trabajos">Ver los videos</a>
+    </div>
+  </div>
+  <div class="tiras" aria-hidden="true">
+    <div class="tira"><video muted loop playsinline autoplay poster="img/danalba-pista.webp" src="videos/danalba-pista-loop.mp4"></video></div>
+    <div class="tira"><video muted loop playsinline autoplay poster="img/kynext-gymbro.webp" src="videos/kynext-gymbro-loop.mp4"></video></div>
+    <div class="tira"><video muted loop playsinline autoplay poster="img/servi-sol.webp" src="videos/servi-sol-loop.mp4"></video></div>
+  </div>
+</div></section>
+
+<div class="marcas"><div class="caja"><span>He grabado para</span><b>Kynext Fitness Gym</b><b>Danalba</b><b>ServiPiscinas</b><b>Magdalena Café</b></div></div>
+
+<section id="trabajos"><div class="caja">
+  <h2>Mira cómo queda</h2>
+  <p class="intro">Reels reales, grabados en los negocios y con gente que le habla a la cámara. Toca cualquiera para verlo con sonido.</p>
+  <div class="filtros" role="group" aria-label="Filtrar por marca"></div>
+  <div class="reja"></div>
+</div></section>
+
+<section class="como" id="como"><div class="caja">
+  <h2>Así de fácil</h2>
+  <ol class="pasos">
+    <li><h3>Hablamos</h3><p>Me cuentas qué vendes y qué quieres mover este mes.</p></li>
+    <li><h3>Voy y grabo</h3><p>Llego con las ideas listas. Si pediste modelo, llega conmigo.</p></li>
+    <li><h3>Edito</h3><p>Cortes, subtítulos, gráficos, música y tu logo en cada reel.</p></li>
+    <li><h3>Programo y publico</h3><p>Manejo tu cuenta y cada reel sale en colaboración con mi perfil.</p></li>
+  </ol>
+</div></section>
+
+<section id="planes"><div class="caja">
+  <h2>Elige cuántos reels</h2>
+  <label class="modelo"><input type="checkbox" id="conModelo" role="switch"><span>Quiero modelo en mis visitas<small>$50.000 más por cada visita</small></span></label>
+  <div class="planes"></div>
+  <div class="incluye"><b>Todos los planes incluyen</b><span>Grabación en tu negocio</span><span>Edición</span><span>Textos</span><span>Programación</span><span>Manejo de la cuenta</span><span>Colaboración con @soydiegoorthiz</span></div>
+  <div class="sueltos">
+    <h3 class="t">¿Solo necesitas un video?</h3>
+    <div class="fila"><div><h4>Video con modelo</h4><p>Un reel listo para que lo publiques en tus redes.</p></div><div class="precio">$150.000</div><a class="btn g" data-wa="Hola Diego, quiero 1 video con modelo de $150.000 para mi negocio.">Pedir este</a></div>
+    <div class="fila"><div><h4>Video con modelo y colaboración</h4><p>El mismo reel, publicado también en mi perfil.</p></div><div class="precio">$250.000</div><a class="btn r" data-wa="Hola Diego, quiero 1 video con modelo y colaboración en tu perfil de $250.000.">Pedir este</a></div>
+  </div>
+</div></section>
+
+<section class="colab" id="colaboracion"><div class="caja">
+  <div class="txt">
+    <h2>Tu negocio también sale en mi perfil</h2>
+    <p class="intro">Soy creador de contenido biker en Yopal. Cuando publicamos en colaboración, el mismo reel aparece en tu cuenta y en la mía.</p>
+    <div class="cifras">
+      <div><b>+44.700</b><span>seguidores entre TikTok, Facebook e Instagram</span></div>
+      <div><b>2,8 millones</b><span>de vistas en mi reel más visto, en Facebook</span></div>
+      <div><b>633.000</b><span>vistas en mi reel más visto de Instagram</span></div>
+    </div>
+    <small>Datos de mis redes a diciembre de 2026.</small>
+  </div>
+  <img src="img/diego.webp" alt="Diego Orthiz con su casco rojo y negro" loading="lazy">
+</div></section>
+
+<section class="final"><div class="caja">
+  <h2>¿Grabamos en tu negocio?</h2>
+  <p class="intro">Escríbeme el nombre de tu negocio y qué quieres vender más. Te digo qué plan te sirve.</p>
+  <div class="acciones"><a class="btn r" data-wa="Hola Diego, mi negocio se llama ____ y quiero vender más ____.">Escribir al 322 685 2468</a></div>
+</div></section>
+</main>
+
+<footer><div class="caja"><img src="img/logo-do.png" alt=""><div>Diego Orthiz, Yopal, Casanare</div>
+  <a href="https://www.instagram.com/soydiegoorthiz" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@soydiegoorthiz" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/soydiegoorthiz" target="_blank" rel="noopener">Facebook</a><a href="mailto:soydiegoorthiz@gmail.com">soydiegoorthiz@gmail.com</a>
+</div></footer>
+
+<a class="btn r movil" data-wa="Hola Diego, vi tu página y quiero videos para mi negocio.">Cotizar por WhatsApp</a>
+
+<dialog aria-label="Reproductor de video"><button class="cerrar" aria-label="Cerrar"><svg width="20" height="20" stroke="currentColor" stroke-width="3"><path d="M3 3l14 14M17 3L3 17"/></svg></button>
+  <div class="visor">
+    <div class="info"><b></b><p></p><a class="btn r" data-wa="">Quiero uno así</a></div>
+    <video controls playsinline></video>
+    <div class="nav"><button aria-label="Video anterior"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="3"><path d="M14 2L5 10l9 8"/></svg></button><button aria-label="Video siguiente"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 2l9 8-9 8"/></svg></button></div>
+  </div>
+</dialog>
+
+<script>
+/* ====== DATOS QUE PUEDES CAMBIAR ====== */
+const WHATSAPP = "573226852468";
+const EXTRA_MODELO = 50000; // por visita
+const PLANES = [
+  {nombre:"Básico",      visitas:1, reels:4,  precio:450000},
+  {nombre:"Crecimiento", visitas:2, reels:9,  precio:900000, destacado:true},
+  {nombre:"Pro",         visitas:4, reels:20, precio:1500000},
+];
+// Cada video usa: videos/ID.mp4, videos/ID-loop.mp4 e img/ID.webp
+const VIDEOS = [
+  ["kynext-gymbro","Kynext Fitness Gym","Entrena con tu gymbro"],
+  ["danalba-pista","Danalba","Yopal, prepárate"],
+  ["servi-verdadero","ServiPiscinas","¿Verdadero o falso?"],
+  ["kynext-reto","Kynext Fitness Gym","Reto 60 segundos"],
+  ["servi-sol","ServiPiscinas","Pon el sol del Llano a pagar los aires"],
+  ["kynext-adentro","Kynext Fitness Gym","Lo que pasa adentro"],
+  ["danalba-dia2","Danalba","Válida de tractomulas, día 2"],
+  ["magdalena-fresas","Magdalena Café","Visita al cultivo de fresas"],
+  ["kynext-imagina","Kynext Fitness Gym","Imagina lo que viene"],
+  ["servi-tipos","ServiPiscinas","Tipos de clientes"],
+  ["danalba-dia1","Danalba","Válida de tractomulas, día 1"],
+  ["servi-preguntas","ServiPiscinas","Las 3 preguntas de todos los días"],
+];
+/* ====================================== */
+const $=(s,p=document)=>p.querySelector(s), $$=(s,p=document)=>[...p.querySelectorAll(s)];
+const pesos=n=>"$"+String(n).replace(/\B(?=(\d{3})+$)/g,".");
+const wa=t=>`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
+const ponerWa=a=>{a.href=wa(a.dataset.wa);a.target="_blank";a.rel="noopener"};
+
+// Planes
+const interruptor=$("#conModelo");
+function pintarPlanes(){
+  const m=interruptor.checked;
+  $(".planes").innerHTML=PLANES.map(p=>{
+    const v=p.visitas+(p.visitas>1?" visitas":" visita"), total=p.precio+(m?EXTRA_MODELO*p.visitas:0);
+    const msg=`Hola Diego, quiero el plan ${p.nombre}: ${v} y ${p.reels} reels al mes${m?", con modelo":""} por ${pesos(total)}.`;
+    return `<article class="plan${p.destacado?" top":""}"><h3>${p.nombre}</h3><div class="reels">${p.reels}<small>reels</small></div><div class="vis">${v} al mes</div><div class="precio">${pesos(total)} <small>al mes</small></div><p class="det">${m?`Incluye modelo en ${p.visitas>1?`las ${v}`:"la visita"}.`:`Cada reel te sale en ${pesos(p.precio/p.reels)}.`}</p><a class="btn" data-wa="${msg}">Quiero este plan</a></article>`}).join("");
+  $$(".planes [data-wa]").forEach(ponerWa);
+}
+interruptor.addEventListener("change",pintarPlanes);pintarPlanes();
+$$("[data-wa]").forEach(ponerWa);
+
+// Galería
+const reja=$(".reja"), quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
+reja.innerHTML=VIDEOS.map(([id,marca,titulo],i)=>`<button class="reel" data-i="${i}" data-marca="${marca}" aria-label="Ver video: ${titulo}, ${marca}"><img src="img/${id}.webp" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" src="videos/${id}-loop.mp4"></video><span class="play"><svg width="16" height="18" fill="#fff"><path d="M2 1l13 8-13 8z"/></svg></span><span class="pie"><b>${titulo}</b><span>${marca}</span></span></button>`).join("");
+const reels=$$(".reel");
+const vivo=(r,si)=>{const v=$("video",r);if(si&&!quieto)v.play().then(()=>r.classList.add("viva")).catch(()=>{});else{v.pause();r.classList.remove("viva")}};
+if(matchMedia("(hover:hover)").matches)reels.forEach(r=>{r.onmouseenter=()=>vivo(r,1);r.onmouseleave=()=>vivo(r,0)});
+else{const o=new IntersectionObserver(es=>es.forEach(e=>vivo(e.target,e.isIntersecting)),{threshold:.75});reels.forEach(r=>o.observe(r))}
+if(quieto)$$(".tira video").forEach(v=>{v.autoplay=false;v.pause()});
+
+const marcas=["Todos",...new Set(VIDEOS.map(v=>v[1]))], filtros=$(".filtros");
+filtros.innerHTML=marcas.map((m,i)=>`<button aria-pressed="${!i}">${m}</button>`).join("");
+filtros.onclick=e=>{const b=e.target.closest("button");if(!b)return;$$("button",filtros).forEach(x=>x.setAttribute("aria-pressed",x===b));reels.forEach(r=>r.hidden=b.textContent!=="Todos"&&r.dataset.marca!==b.textContent)};
+
+// Reproductor
+const dlg=$("dialog"), vid=$("video",dlg);let act=0;
+function abrir(i){act=i;const [id,marca,titulo]=VIDEOS[i];vid.poster=`img/${id}.webp`;vid.src=`videos/${id}.mp4`;$(".info b",dlg).textContent=titulo;$(".info p",dlg).textContent=marca;const a=$(".info a",dlg);a.dataset.wa=`Hola Diego, vi el video "${titulo}" de ${marca} y quiero uno así para mi negocio.`;ponerWa(a);if(!dlg.open)dlg.showModal();vid.play().catch(()=>{})}
+const mover=d=>{const l=reels.filter(r=>!r.hidden).map(r=>+r.dataset.i);abrir(l[(l.indexOf(act)+d+l.length)%l.length])};
+reja.onclick=e=>{const r=e.target.closest(".reel");if(r)abrir(+r.dataset.i)};
+const [ant,sig]=$$(".nav button",dlg);ant.onclick=()=>mover(-1);sig.onclick=()=>mover(1);
+$(".cerrar",dlg).onclick=()=>dlg.close();
+dlg.onclick=e=>{if(e.target.classList.contains("visor"))dlg.close()};
+dlg.onclose=()=>{vid.pause();vid.removeAttribute("src");vid.load()};
+dlg.addEventListener("keydown",e=>{if(e.target===vid)return;if(e.key==="ArrowRight")mover(1);if(e.key==="ArrowLeft")mover(-1)});
+</script>
+</body>
+</html>
