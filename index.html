@@ -188,6 +188,7 @@ footer img{height:25px;width:auto}
 footer div div{margin-right:auto}
 footer a{display:inline-block;padding:6px 0}
 footer a:hover{color:#fff}
+footer p{flex-basis:100%;margin:0;font-size:.85rem;padding-right:clamp(76px,22vw,230px)}
 
 dialog{margin:auto;border:0;background:transparent;color:#fff;max-width:none;max-height:none;width:100vw;height:100dvh}
 dialog::backdrop{background:rgba(0,0,0,.93)}
@@ -375,6 +376,7 @@ dialog::backdrop{background:rgba(0,0,0,.93)}
 
 <footer><div class="caja"><img src="img/logo-do.png" alt=""><div>Diego Orthiz, Yopal, Casanare</div>
   <a href="https://www.instagram.com/soydiegoorthiz" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@soydiegoorthiz" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/soydiegoorthiz" target="_blank" rel="noopener">Facebook</a><a href="https://www.youtube.com/@soydiegoorthiz" target="_blank" rel="noopener">YouTube</a><a href="mailto:soydiegoorthiz@gmail.com">soydiegoorthiz@gmail.com</a>
+  <p id="avisoMedicion" hidden>Esta página usa Google Analytics para contar visitas y saber qué se toca. No le envía lo que escribes en los formularios.</p>
 </div></footer>
 
 
@@ -391,6 +393,7 @@ dialog::backdrop{background:rgba(0,0,0,.93)}
 <script>
 /* ====== DATOS QUE PUEDES CAMBIAR ====== */
 const WHATSAPP = "573226852468";
+const MEDICION = "G-TG873Q4VXL"; // código de Google Analytics (empieza por G-). Vacío = no mide
 const EXTRA_MODELO = 50000; // por visita
 const PRECIO_PRUEBA = 50000, VIDEO_MODELO = 150000, VIDEO_COLAB = 250000;
 const PLANES = [
@@ -428,6 +431,24 @@ const pesos=n=>"$"+String(n).replace(/\B(?=(\d{3})+$)/g,".");
 const wa=t=>`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
 const ponerWa=a=>{a.href=wa(a.dataset.wa);a.target="_blank";a.rel="noopener"};
 
+// Medición de visitas (Google Analytics). Nunca se envía lo que la gente escribe en los formularios
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments)}
+const medir=(evento,datos={})=>{if(MEDICION)gtag("event",evento,datos)};
+if(MEDICION){
+  $("#avisoMedicion").hidden=false;
+  gtag("js",new Date());
+  gtag("config",MEDICION,{allow_google_signals:false,allow_ad_personalization_signals:false});
+  // Solo cuenta en la página publicada, no en la vista previa
+  if(location.hostname==="soydiegoorthiz.github.io"){const g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id="+MEDICION;document.head.append(g)}
+}
+document.addEventListener("click",e=>{
+  const a=e.target.closest("a");if(!a)return;
+  if(a.dataset.wa){const plan=a.closest(".plan");
+    medir("toque_whatsapp",{lugar:a.matches(".flota")?"botón flotante":plan?"plan "+$("h3",plan).textContent:a.closest("dialog")?"reproductor":a.closest("section")?.id||"página"})}
+  else{const red=/(instagram|tiktok|facebook|youtube)\.com/.exec(a.href);if(red)medir("toque_red_social",{red:red[1]})}
+});
+
 // Planes
 const interruptor=$("#conModelo");
 function pintarPlanes(){
@@ -444,6 +465,7 @@ $$("[data-wa]").forEach(ponerWa);
 // Formularios: arman el mensaje y abren WhatsApp (no guardan datos)
 const enviar=t=>{if(!window.open(wa(t),"_blank"))location.href=wa(t)};
 $("#fPrueba").addEventListener("submit",e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
+  medir("solicitud_prueba");
   enviar(`Hola Diego, quiero el video de prueba de ${pesos(PRECIO_PRUEBA)}.\n\nNombre: ${d.nombre}\nNegocio: ${d.negocio}\nTipo: ${d.tipo}\nUbicación: ${d.lugar}\nQuiero mostrar: ${d.idea}`)});
 const fc=$("#fCotiza");
 $("#opPlanes").innerHTML=PLANES.map((p,i)=>`<label><input type="radio" name="plan" value="${i}"${p.destacado?" checked":""}>${p.reels} reels<small>${p.visitas} ${p.visitas>1?"visitas":"visita"}</small></label>`).join("");
@@ -461,6 +483,7 @@ function cotizar(){
 fc.addEventListener("change",cotizar);cotizar();
 $("#irIA").addEventListener("click",()=>{$("[value=ia]",fc).checked=true;cotizar()});
 fc.addEventListener("submit",e=>{e.preventDefault();const {d,texto,valor}=cotizar();
+  medir("cotizacion_enviada",{opcion:texto});
   enviar(`Hola Diego, soy ${d.nombre} de ${d.negocio}. Quiero cotizar:\n\n${texto}${valor?`\nValor: ${pesos(valor)}${d.que==="plan"?" al mes":""}`:`\nNecesito: ${d.detalle}`}`)});
 
 // Galería
@@ -483,7 +506,7 @@ mas.onclick=()=>{abierto=true;filtrar();$$(".reel",reja)[PRIMEROS].focus()};filt
 
 // Reproductor
 const dlg=$("dialog"), vid=$("video",dlg);let act=0;
-function abrir(i){act=i;const [id,marca,titulo]=TODOS[i];vid.poster=`img/${id}.webp`;vid.src=`videos/${id}.mp4`;$(".info b",dlg).textContent=titulo;$(".info p",dlg).textContent=marca;const a=$(".info a",dlg);a.dataset.wa=`Hola Diego, vi el video "${titulo}" de ${marca} y quiero uno así para mi negocio.`;ponerWa(a);if(!dlg.open)dlg.showModal();vid.play().catch(()=>{})}
+function abrir(i){act=i;const [id,marca,titulo]=TODOS[i];vid.poster=`img/${id}.webp`;vid.src=`videos/${id}.mp4`;$(".info b",dlg).textContent=titulo;$(".info p",dlg).textContent=marca;const a=$(".info a",dlg);a.dataset.wa=`Hola Diego, vi el video "${titulo}" de ${marca} y quiero uno así para mi negocio.`;ponerWa(a);medir("video_abierto",{video:titulo,marca});if(!dlg.open)dlg.showModal();vid.play().catch(()=>{})}
 const mover=d=>{const l=reels.filter(r=>!r.hidden&&r.parentNode===reels[act].parentNode).map(r=>+r.dataset.i);abrir(l[(l.indexOf(act)+d+l.length)%l.length])};
 reels.forEach(r=>r.addEventListener("click",()=>abrir(+r.dataset.i)));
 const [ant,sig]=$$(".nav button",dlg);ant.onclick=()=>mover(-1);sig.onclick=()=>mover(1);
